@@ -6,6 +6,10 @@ const mongoose = require('mongoose');
 const connectDB = require('./config/db');
 const errorHandler = require('./middleware/errorHandler');
 
+const blogRoutes = require('./routes/blogRoutes');
+const categoryRoutes = require('./routes/categoryRoutes');
+const { getAllTags } = require('./controllers/blogController');
+
 dotenv.config();
 connectDB();
 
@@ -29,6 +33,11 @@ app.get('/api/v1/health', (req, res) => {
     },
   });
 });
+
+// API Routes
+app.use('/api/v1/blogs', blogRoutes);
+app.use('/api/v1/categories', categoryRoutes);
+app.get('/api/v1/tags', getAllTags);
 
 // 404 Handler
 app.use((req, res) => {
