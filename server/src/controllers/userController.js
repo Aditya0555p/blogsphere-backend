@@ -1,6 +1,7 @@
 const mongoose = require('mongoose');
 const User = require('../models/User');
 const Blog = require('../models/Blog');
+const Bookmark = require('../models/Bookmark');
 
 // Route 6: GET /api/v1/users/profile
 exports.getOwnProfile = async (req, res, next) => {
@@ -114,6 +115,30 @@ exports.getAuthorBlogs = async (req, res, next) => {
     res.status(200).json({
       success: true,
       message: 'Author blogs fetched successfully',
+      data: blogs,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+// GET /api/v1/users/bookmarks
+exports.getUserBookmarks = async (req, res, next) => {
+  try {
+    const bookmarks = await Bookmark.find({ user: req.user._id })
+      .populate({
+        path: 'blog',
+        populate: [
+          { path: 'author', select: 'name avatar' },
+          { path: 'category', select: 'name slug' },
+        ],
+      })
+      .sort({ createdAt: -1 });
+
+    const blogs = bookmarks.map((b) => b.blog).filter(Boolean);
+
+    res.status(200).json({
+      success: true,
+      message: 'Bookmarked blogs fetched successfully',
       data: blogs,
     });
   } catch (error) {
