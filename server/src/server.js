@@ -10,6 +10,8 @@ const authRoutes = require('./routes/authRoutes');
 const userRoutes = require('./routes/userRoutes');
 const blogRoutes = require('./routes/blogRoutes');
 const categoryRoutes = require('./routes/categoryRoutes');
+const commentRoutes = require('./routes/commentRoutes');
+const adminRoutes = require('./routes/adminRoutes');
 const { getAllTags } = require('./controllers/blogController');
 
 dotenv.config();
@@ -41,6 +43,8 @@ app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/users', userRoutes);
 app.use('/api/v1/blogs', blogRoutes);
 app.use('/api/v1/categories', categoryRoutes);
+app.use('/api/v1/comments', commentRoutes);
+app.use('/api/v1/admin', adminRoutes);
 app.get('/api/v1/tags', getAllTags);
 
 // 404 Handler
@@ -58,7 +62,3 @@ const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
-const commentRoutes = require('./routes/commentRoutes');
-
-// API Routes mein add karo:
-app.use('/api/v1/comments', commentRoutes);
